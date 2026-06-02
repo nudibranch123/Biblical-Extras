@@ -1,3 +1,5 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Jua&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -107,6 +109,53 @@
 
   .list-btn { display: block; width: 100%; font-family: 'Jua', sans-serif; font-size: 18px; background: var(--accent); border: none; color: white; padding: 1rem; cursor: pointer; margin-top: 1.5rem; border-radius: 2px; letter-spacing: 1px; text-align: center; }
   .list-btn:hover { opacity: 0.85; }
+
+  /* ── 반응형 ── */
+  @media (max-width: 600px) {
+    .hero { padding: 1.2rem 0.75rem 1rem; }
+    .hero-sub { font-size: 11px; }
+
+    .section-label { font-size: 12px; padding: 0.75rem 0.75rem 0.4rem; }
+
+    .char-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      padding: 0.4rem 0.5rem 1rem;
+    }
+    .char-avatar { width: 56px; height: 56px; }
+    .char-name { font-size: 10px; }
+    .char-tag { font-size: 9px; }
+
+    .detail-nav { padding: 0.6rem 0.75rem; }
+    .back-btn { font-size: 13px; padding: 7px 11px; }
+    .nav-title { font-size: 10px; }
+
+    .detail-body {
+      padding: 1rem 4px;
+      max-width: 100%;
+    }
+    .detail-avatar { width: 100px; height: 100px; }
+    .detail-name { font-size: 18px; }
+    .detail-testament { font-size: 12px; }
+
+    .letter-box {
+      margin: 0.75rem 0;
+      box-shadow: 2px 2px 0 #b0a080;
+    }
+    .letter-lines {
+      padding: 0 10px 0;
+    }
+    .letter-text {
+      font-size: 13px;
+      line-height: 28px;
+    }
+    .letter-verse-inline {
+      font-size: 14px;
+      line-height: 28px;
+    }
+
+    .list-btn { font-size: 16px; padding: 0.9rem; margin-top: 1rem; }
+  }
 </style>
 
 <div class="site-wrapper">
