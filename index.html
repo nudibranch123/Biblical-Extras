@@ -283,7 +283,7 @@ function splitLetterAndVerse(text) {
   return { body, verse };
 }
 
-function goDetail(id) {
+function showDetail(id) {
   const c = allChars.find(x => x.id === id);
   if (!c) return;
   document.getElementById('d-img').src = c.img;
@@ -292,30 +292,34 @@ function goDetail(id) {
   const content = document.getElementById('d-content');
   if (c.letter) {
     const { body, verse } = splitLetterAndVerse(c.letter);
-    const verseHtml = verse
-      ? `<div class="letter-verse-inline">${verse}</div>`
-      : '';
-    content.innerHTML = `<div class="letter-box">
-<div class="letter-lines">
-        <div class="letter-text">${body}</div>
-        ${verseHtml}
-      </div>
-    </div>`;
+    const verseHtml = verse ? `<div class="letter-verse-inline">${verse}</div>` : '';
+    content.innerHTML = `<div class="letter-box"><div class="letter-lines"><div class="letter-text">${body}</div>${verseHtml}</div></div>`;
   } else {
-    content.innerHTML = `<div class="coming-soon-box">
-      <p>편지를 쓰고 있어요<br>곧 만나요!</p>
-      <div class="pixel-progress">
-        <div class="prog-dot on"></div><div class="prog-dot"></div><div class="prog-dot"></div>
-      </div>
-    </div>`;
+    content.innerHTML = `<div class="coming-soon-box"><p>편지를 쓰고 있어요<br>곧 만나요!</p><div class="pixel-progress"><div class="prog-dot on"></div><div class="prog-dot"></div><div class="prog-dot"></div></div></div>`;
   }
   document.getElementById('page-main').classList.remove('active');
   document.getElementById('page-detail').classList.add('active');
   window.scrollTo(0,0);
 }
 
-function goMain() {
-  document.getElementById('page-detail').classList.remove('active');
-  document.getElementById('page-main').classList.add('active');
+function goDetail(id) {
+  location.hash = id;
 }
+
+function goMain() {
+  location.hash = '';
+}
+
+function route() {
+  const hash = location.hash.replace('#', '');
+  if (hash && allChars.find(x => x.id === hash)) {
+    showDetail(hash);
+  } else {
+    document.getElementById('page-detail').classList.remove('active');
+    document.getElementById('page-main').classList.add('active');
+  }
+}
+
+window.addEventListener('hashchange', route);
+window.addEventListener('load', route);
 </script>
